@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-30c10484be2368285c970c67523d4404b2c0f0e8",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.13.0"
+  },
+  "userSourceNameMap": {
+    "contracts/OrderVerification.sol": "project/contracts/OrderVerification.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/OrderVerification.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract OrderVerification {\r\n\r\n    struct OrderEvent {\r\n        string status;\r\n        uint256 timestamp;\r\n    }\r\n\r\n    mapping(string => OrderEvent[]) private orderHistory;\r\n\r\n    event OrderStatusRecorded(\r\n        string indexed orderId,\r\n        string status,\r\n        uint256 timestamp\r\n    );\r\n\r\n    function recordOrderStatus(\r\n        string memory orderId,\r\n        string memory status\r\n    ) public {\r\n\r\n        orderHistory[orderId].push(\r\n            OrderEvent({\r\n                status: status,\r\n                timestamp: block.timestamp\r\n            })\r\n        );\r\n\r\n        emit OrderStatusRecorded(\r\n            orderId,\r\n            status,\r\n            block.timestamp\r\n        );\r\n    }\r\n\r\n    function getOrderHistory(\r\n        string memory orderId\r\n    )\r\n        public\r\n        view\r\n        returns (OrderEvent[] memory)\r\n    {\r\n        return orderHistory[orderId];\r\n    }\r\n\r\n    function verifyOrder(\r\n        string memory orderId\r\n    )\r\n        public\r\n        view\r\n        returns (bool)\r\n    {\r\n        return orderHistory[orderId].length > 0;\r\n    }\r\n}"
+      }
+    }
+  }
+}
